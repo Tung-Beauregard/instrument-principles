@@ -71,7 +71,7 @@
 
 ### 2026-12-03：推送與部署確認（資訊卡縮小）
 
-- 使用者 2026-12-03 說先推上去。提交 `2b4d04c`，以 fast-forward 推送到 `main`（推送前 `git fetch` 確認遠端仍是 `6aea6fb`）。推送後通知了做光譜儀教材的工作（`spectro-instruments` 分支），之後的新頁照同一套寫。
+- 使用者 2026-12-03 說先推上去。提交 `2b4d04c`，以 fast-forward 推送到 `main`（推送前 `git fetch` 確認遠端仍是 `6aea6fb`）。做光譜儀教材的工作（`spectro-instruments` 分支，停在 `6aea6fb`）推送時已經關閉，沒有通知到；接手時先 fast-forward，新頁照 AGENTS.md「手機版照範本」那一段與 README「畫面大小」的資訊卡寫法，並把新頁加進 `check-ui-scale.mjs` 的 TEMPLATE 清單。
 - 通過：GitHub Actions 的 `pages build and deployment` 成功（`2b4d04c`）；正式網址上這次改到的 51 個檔都和提交的版本完全相同（比對 SHA-256）。
 - 通過：無頭 Chrome 開正式網址的 UV-Vis、二維 NMR、GC-MS、拆開探索、動畫講解，3440×1300、1920×1080、742×298 各一次（先標記已計數並擋掉計數網址，只送出讀取）：桌機兩種尺寸 `--ui-info` 是 0.8，控制面板與譜（拆開探索是示波窗）實際的縮放是 0.8；手機 742×298 時 `--ui-info` 等於 `--ui`、縮放是 1，版面和以前一樣。都沒有 JavaScript 錯誤，console 只有第一頁向網域根目錄要 `/favicon.ico` 的 404（之前的走查也有）。
 - 未執行：實機、Safari、Firefox。
