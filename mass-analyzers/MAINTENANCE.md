@@ -114,6 +114,7 @@
 - 3D 的解析度:`quality.pixelRatio()` 的像素預算在自動與完整模式乘上 `--ui` 的平方,4K 時接近每個 CSS 像素畫一點(2026-11-06 在作者電腦的 RTX 2080 SUPER 量到 60 FPS);流暢模式不變。
 - 桌機小螢幕(寬 981 到 1279 px,或寬 981 px 以上且高不到 900 px,例如 1024×768、1366×768):CSS 收起導言 `.lede`、譜圖 `#plot` 改成 120 px 高;`render()` 在 `mp.applyView(camera)` 沒有接手時呼叫 `fv.apply(camera)`(`../assets/free-view.js`,`fv` 在 `render()` 前一行建立),把投影中心移到 `.hud`、`#ctl`、`#console`、`#help` 之間最大的空地,空地小時稍微拉遠(`camera.zoom` 最小 0.72),約 0.3 秒移到位;導覽與影片(`tour.on`、`FILM`)不作用,那時照原本的 `applyShift()`。1280×900 以上(含 1080P 與放大後的 2K、4K)畫面和原本相同。
 - 修改時:新的面板要加進 zoom 那一行,會擋到 3D 的也加進 `createFreeView` 的 `panels`;`scripts/check-ui-scale.mjs` 會檢查 vw、vh 有沒有除以 `--ui`、`fv` 有沒有接上。改完在 1024×768、1920×1080、2560×1440、3840×2160 各看一次。
+- 資訊卡縮小(2026-12-02,使用者要求桌機上的面積約剩原本的 1/3,倍數見 `../assets/ui-scale.css`:`--ui-info` 是 `--ui` 的 0.58 倍、但不小於 0.8 倍,手機與錄影時等於 `--ui`):控制面板 `#ctl`、譜 `#console`、元件標籤 `.lbl` 照 `--ui-info` 放大,左上 `.hud` 裡的讀值卡與說明框再乘 `--ui-info-rel`(`--ui-info` ÷ `--ui`)。說明框寬度寫死成原本的 380 px(不然 zoom 之後仍撐滿標題欄、只是變矮);縮小後在 1 倍時不到 9 px 的小字(讀值卡的名稱、標籤後半、面板小標、譜的讀數名稱與小按鈕)改成 11.5 px。跟著換算的:譜寬度上限裡的 vw 除以 `--ui-info`,導覽字幕排在譜上方的高度乘 `--ui-info-rel`,畫布與滑鼠座標用 `cssZoom()`(`../assets/render-quality.js`)。寬螢幕時主控台放在左欄右邊那一塊正中間,位移 202 px 與寬度扣掉的 440 px 除以 `--ui-info-rel`;寬螢幕導覽時譜在右上角的位置(top 62 px、right 24 px)也是。
 
 ## 英文版(2026-11-06)
 

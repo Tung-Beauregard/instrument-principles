@@ -90,7 +90,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .help .fine{color:var(--muted);font-size:11.5px;margin:0}
 
 /* 底部:SEM 影像與 EDS 能譜 */
-.console{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;width:min(800px,calc(100vw / var(--ui,1) - 32px));padding:11px 14px 9px}
+.console{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;width:min(800px,calc(100vw / var(--ui-info,1) - 32px));padding:11px 14px 9px}
 .con-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:12.5px;margin-bottom:6px;white-space:nowrap}
 .con-head b{font-weight:700}
 .con-head .s{color:var(--ink-2);overflow:hidden;text-overflow:ellipsis}
@@ -135,7 +135,7 @@ html.touring .ctl,html.touring .help,html.touring .lede,html.touring .note,html.
 html.touring .sitenav{max-width:calc(100vw / var(--ui,1) - 48px - 120px)}
 html.touring .cap,html.touring #tourExit,html.touring .titlecard{display:block}
 html.touring .titlecard{display:flex}
-html.touring .cap.withcon{bottom:286px}
+html.touring .cap.withcon{bottom:calc(286px * var(--ui-info-rel,1))}
 
 html.film .ctl,html.film .help,html.film .lede,html.film .note,html.film .foot,html.film #tourExit,html.film .sitenav,html.film .load{display:none}
 html.film .cap{display:block;bottom:56px;max-width:1440px;padding:18px 40px 20px}
@@ -248,12 +248,20 @@ html.mp .titlecard .t4{font-size:11px;margin-top:10px}
   #img{width:146px;height:146px}
   #plot{height:146px}
   .meters{gap:6px}
-  html.touring .cap.withcon{bottom:236px}
+  html.touring .cap.withcon{bottom:calc(236px * var(--ui-info-rel,1))}
 }
 /* 1360 px 以下頁尾的示意說明會被影像與能譜蓋住,收起來(說明框與片尾字卡都有寫示意) */
 @media (min-width:981px) and (max-width:1359px){.foot{display:none}}
 /* 大螢幕(2K、4K)的放大(見 ../assets/ui-scale.css):面板、字幕、片頭字卡與元件標籤依 --ui 放大;3D 畫布與 CSS2D 的定位層不放大 */
-.hud,.load,.ctl,.help,.console,.foot,.cap,.titlecard,#tourExit,.lbl{zoom:var(--ui,1)}
+.hud,.load,.help,.foot,.cap,.titlecard,#tourExit{zoom:var(--ui,1)}
+/* 資訊卡縮小(2026-12-02,使用者要求桌機上的面積約剩原本的 1/3):控制面板、譜、元件標籤照 --ui-info 放大,
+   左上 .hud 裡的讀值卡與說明框再乘 --ui-info-rel(倍數見 ../assets/ui-scale.css;手機與錄影時和 --ui 相同,版面不變)。
+   這幾個元素裡寫的 vw、vh 要除以 var(--ui-info,1);導覽字幕排在譜上方的高度乘 --ui-info-rel,畫布換算用 cssZoom() */
+.ctl,.console,.lbl{zoom:var(--ui-info,1)}
+.hud .chips,.hud .note{zoom:var(--ui-info-rel,1)}
+/* 桌機:說明框 zoom 之後仍會撐滿標題欄、只是變矮,寬度寫死成原本的 380 px;縮小後在 1 倍時不到 9 px 的小字放大一點 */
+html:not(.mp):not(.film) .hud .note{width:380px}
+html:not(.mp):not(.film) .chip small,html:not(.mp):not(.film) .lbl span,html:not(.mp):not(.film) .grp h6,html:not(.mp):not(.film) .m .t,html:not(.mp):not(.film) .zbtn,html:not(.mp):not(.film) .jab h6{font-size:11.5px}
 </style>
 <script type="importmap">
 {"imports":{
@@ -354,7 +362,7 @@ html.mp .titlecard .t4{font-size:11px;margin-top:10px}
 <button class="btn" id="tourExit" data-en="End tour">結束導覽</button>
 
 <script type="module">
-import { createQualityControls, uiScale } from '../assets/render-quality.js';
+import { createQualityControls, uiScale, cssZoom } from '../assets/render-quality.js';
 import { createCameraNav } from '../assets/camera-nav.js';
 import { createMobilePanels } from '../assets/mobile-panels.js';
 import { createFreeView } from '../assets/free-view.js';
@@ -1723,7 +1731,7 @@ function drawImg(t) {
   if (!REC && now - imgDrawnAt < 1000 / 30) return;
   imgDrawnAt = now;
   const w = imgCv.clientWidth; if (!w) return;
-  const dpr = (REC ? 1 : Math.min(devicePixelRatio, 2)) * (imgCv.currentCSSZoom || uiScale()), P = Math.round(w * dpr);
+  const dpr = (REC ? 1 : Math.min(devicePixelRatio, 2)) * (cssZoom(imgCv)), P = Math.round(w * dpr);
   if (imgCv.width !== P) { imgCv.width = imgCv.height = P; }
   const c = imgCv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0);
   c.fillStyle = '#000'; c.fillRect(0, 0, P, P);
@@ -1780,7 +1788,7 @@ const photoOk = () => S.photo && S.photo.cond.s === S.sample && S.photo.cond.m =
 function imgUV(e) { const r = imgCv.getBoundingClientRect(); return [clamp((e.clientX - r.left) / r.width, 0, 1), clamp((e.clientY - r.top) / r.height, 0, 1)]; }
 imgCv.addEventListener('pointermove', e => {
   if (tour.on || FILM) return;
-  const [u, v] = imgUV(e), r = imgCv.getBoundingClientRect(), pz = imgCv.currentCSSZoom || uiScale();
+  const [u, v] = imgUV(e), r = imgCv.getBoundingClientRect(), pz = cssZoom(imgCv);
   let txt;
   if (!photoOk()) txt = S.scanning ? zhEn('掃描中', 'Scanning') : zhEn('先按「掃描」拍一張', 'Press Scan first');
   else {
@@ -1811,7 +1819,7 @@ function drawPlot() {
   const now = performance.now();
   if (!REC && now - plotDrawnAt < 1000 / 30) return;
   plotDrawnAt = now;
-  const dpr = (REC ? 1 : Math.min(devicePixelRatio, 2)) * (plot.currentCSSZoom || uiScale()), w = plot.clientWidth, h = plot.clientHeight;
+  const dpr = (REC ? 1 : Math.min(devicePixelRatio, 2)) * (cssZoom(plot)), w = plot.clientWidth, h = plot.clientHeight;
   if (!w) return;
   if (plot.width !== Math.round(w * dpr) || plot.height !== Math.round(h * dpr)) { plot.width = Math.round(w * dpr); plot.height = Math.round(h * dpr); }
   const c = plot.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
@@ -1880,7 +1888,7 @@ function drawPlot() {
 }
 plot.addEventListener('pointermove', e => {
   const m = plot._map; if (!m) return;
-  const r = plot.getBoundingClientRect(), pz = plot.currentCSSZoom || uiScale(), px = (e.clientX - r.left) / pz;
+  const r = plot.getBoundingClientRect(), pz = cssZoom(plot), px = (e.clientX - r.left) / pz;
   if (px < m.Lp || px > m.Lp + m.pw) { hoverE = null; tip.style.display = 'none'; return; }
   hoverE = (px - m.Lp) / m.pw * 10;
   const i = clamp(Math.floor(hoverE / DE), 0, NCH - 1);

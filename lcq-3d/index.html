@@ -379,16 +379,17 @@ button { font: inherit; color: inherit; }
    2026-11-19 起分頁列只列質譜區(← 儀器入口、離子阱質譜一組、質譜儀-不同分析器比較、GC-MS):中文到 620 px,視窗 1039 px 以下
    會蓋住控制面板的第一列;英文(../assets/i18n.js)到 677 px,控制面板也比較寬,1139 px 以下。分頁列或控制面板變寬時要重量 */
 @media (min-width: 961px) and (max-width: 1039px) {
-  html:not(.mp) #app:not(.cine) .ctl { top: 62px; }
+  html:not(.mp) #app:not(.cine) .ctl { top: calc(62px / var(--ui-info-rel,1)); }
 }
 @media (min-width: 961px) and (max-width: 1139px) {
-  html[lang="en"]:not(.mp) #app:not(.cine) .ctl { top: 62px; }
+  html[lang="en"]:not(.mp) #app:not(.cine) .ctl { top: calc(62px / var(--ui-info-rel,1)); }
 }
 /* 1101 到 1365 px 寬時,左下的操作提示會伸進左邊示波窗(穩定圖)的底下,提示的寬度改成只到示波窗的左邊
    (2026-11-09 以前中文的「點零件看說明」壓在穩定圖的刻度上,英文更多行)。352 px 是 .hud 的 --scope-w
-   (提示不在 .hud 裡面,讀不到這個變數),37 px 是提示的左邊距 20 px、示波窗與中線的間隔 5 px 與留白 12 px */
+   (提示不在 .hud 裡面,讀不到這個變數),37 px 是提示的左邊距 20 px、示波窗與中線的間隔 5 px 與留白 12 px;
+   2026-12-02 起示波窗照 --ui-info 放大,示波窗的 357 px 乘上 --ui-info-rel 換成提示的座標 */
 @media (min-width: 1101px) and (max-width: 1365px) {
-  .hint { max-width: calc(50% - 389px); }
+  .hint { max-width: calc(50% - 357px * var(--ui-info-rel,1) - 32px); }
 }
 @media (max-width: 420px) {
   #sitenav a { padding-left: 7px; padding-right: 7px; font-size: 11.5px; }
@@ -425,7 +426,18 @@ html.mp #app.cine .cap{left:calc((100% - var(--scol)) / 2);max-width:calc(100% -
 /* 大螢幕(2K、4K)的放大(2026-11-06,見 ../assets/ui-scale.css):分頁列、浮動資訊框、說明、提示與視窗依 --ui 放大,3D 與上層畫布不放大
    (畫布上的零件標籤由 drawLabels 依 --ui 放大)。浮動資訊框的位置是 JS 用螢幕像素存的,寫進 left、top 時除以 currentCSSZoom;
    放大的元素裡的 vw、vh 都已除以 var(--ui) */
-#sitenav,.side,.ctl,.scope,.cap,.hint,.modal,.recbox,.toast{zoom:var(--ui,1)}
+#sitenav,.side,.cap,.hint,.modal,.recbox,.toast{zoom:var(--ui,1)}
+/* 資訊卡縮小(2026-12-02,使用者要求桌機上的面積約剩原本的 1/3;倍數見 ../assets/ui-scale.css,手機時和 --ui 相同):
+   控制卡與兩個示波窗照 --ui-info 放大;左上資訊框照 --ui 放大,裡面的讀值與說明再乘 --ui-info-rel;
+   3D 標籤畫在畫布上,用 infoScale()。資訊框的拖曳與縮放用 cssZoom() 換算;錄影另外畫,不受影響 */
+.ctl,.scope{zoom:var(--ui-info,1)}
+.side .stats,.side .why{zoom:var(--ui-info-rel,1)}
+/* 桌機(和 mobile-panels.js 的 MOBILE_QUERY 相反;這一頁直拿的手機沒有 html.mp,所以看畫面大小):
+   說明 zoom 之後仍會撐滿資訊框、只是變矮,寬度照原本的 330 px;縮小後在 1 倍時不到 9 px 的小字放大一點 */
+@media (min-width:761px) and (min-height:501px){
+  .side .why{width:min(330px,100%)}
+  .stat i,.stat i em,.why .k,.ctl .lab,.ctl .lab em{font-size:11.5px}
+}
 </style>
 <link rel="stylesheet" href="../assets/render-quality.css">
 <link rel="stylesheet" href="../assets/mobile-panels.css">
@@ -515,7 +527,7 @@ html.mp #app.cine .cap{left:calc((100% - var(--scol)) / 2);max-width:calc(100% -
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.183.2/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.183.2/examples/jsm/"}}
 </script>
 <script type="module">
-import { createQualityControls, uiScale } from '../assets/render-quality.js';
+import { createQualityControls, uiScale, cssZoom, infoScale } from '../assets/render-quality.js';
 import { createCameraNav } from '../assets/camera-nav.js';
 import { createRotateHint, createMobilePanels } from '../assets/mobile-panels.js';
 import { createFreeView } from '../assets/free-view.js';
@@ -3317,7 +3329,7 @@ function renderScene() {
 function drawUIOverlay() {
   const W = ovCanvas.width, H = ovCanvas.height, dpr = VIEW.dpr;
   ovCtx.clearRect(0, 0, W, H);
-  drawLabels(ovCtx, W, H, dpr * uiScale(), UI.hover); // 大螢幕的標籤跟著介面放大(ui-scale.css)
+  drawLabels(ovCtx, W, H, dpr * infoScale(), UI.hover); // 標籤是資訊卡,照 --ui-info 放大(ui-scale.css;手機時等於 --ui)
   if (TOUR.on) {
     // 字幕與示波窗改用可拖動的 DOM 資訊框;畫布上只畫左上角標題
     const s = dpr * clamp(H / dpr / 1080, 0.62, Math.max(1.3, uiScale())) * 1.75;
@@ -3396,7 +3408,7 @@ function applyFloat(id) {
   }
   el.classList.add('pinned');
   // st.x、st.y 是螢幕像素;資訊框有放大(ui-scale.css)時 left、top 也會被放大,所以除以倍數。st.w 是放大前的寬度
-  const a = app.getBoundingClientRect(), z = el.currentCSSZoom || uiScale();
+  const a = app.getBoundingClientRect(), z = cssZoom(el);
   el.style.left = `${st.x / z}px`; el.style.top = `${st.y / z}px`;
   el.style.right = 'auto'; el.style.bottom = 'auto';
   if (st.w) el.style.width = `${Math.min(st.w, Math.max(160, a.width / z - 32))}px`;
@@ -3409,7 +3421,7 @@ function pinFloat(id) {
   const f = FLOATS.get(id), r = f.el.getBoundingClientRect(), a = app.getBoundingClientRect();
   const s = parseFloat(getComputedStyle(f.el).getPropertyValue('--fs')) || 1;
   // 固定寬度,避免改用左上角定位後內容重新換行;字幕內容會換,所以不固定
-  const w = f.fixWidth ? Math.ceil(r.width / s / (f.el.currentCSSZoom || uiScale())) + 1 : 0;
+  const w = f.fixWidth ? Math.ceil(r.width / s / (cssZoom(f.el))) + 1 : 0;
   floatState[id] = { x: r.left - a.left, y: r.top - a.top, s, w };
   applyFloat(id);
 }

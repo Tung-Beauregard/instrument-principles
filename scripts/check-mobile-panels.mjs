@@ -83,7 +83,7 @@ for (const [lesson, cfg] of Object.entries(LESSONS)) {
   for (const lesson of ['lcq', 'lcq-3d']) {
     const html = readFileSync(new URL(`../${lesson}/index.html`, import.meta.url), 'utf8');
     assert.ok(html.includes('<link rel="stylesheet" href="../assets/mobile-panels.css">'), `${lesson}: 沒有載入 mobile-panels.css(轉向提示的樣式)`);
-    assert.ok(/import \{ createRotateHint(, createMobilePanels)? \} from '\.\.\/assets\/mobile-panels\.js';/.test(html), `${lesson}: 沒有載入 createRotateHint`);
+    assert.ok(/import \{ createRotateHint(, createMobilePanels)?(, MOBILE_QUERY)? \} from '\.\.\/assets\/mobile-panels\.js';/.test(html), `${lesson}: 沒有載入 createRotateHint`);
     assert.equal((html.match(/createRotateHint\(\{/g) || []).length, 1, `${lesson}: createRotateHint 應該剛好呼叫一次`);
     assert.ok(/createRotateHint\(\{ top: '[^']+', suspended: \(\) =>/.test(html), `${lesson}: 轉向提示要有位置與暫停條件`);
   }

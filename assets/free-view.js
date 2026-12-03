@@ -15,11 +15,11 @@
 // 分頁列與控制面板(2026-11-19):分頁列只列同一區之後,1024、1152 px 寬時光譜區的分頁列仍會伸到右上控制面板的下面
 // (這兩種寬度的控制面板本身就很寬)。apply() 每 0.4 秒看一次:分頁列(navClear.nav)的右端伸到控制面板(navClear.panel)
 // 左邊界 8 px 以內、而且控制面板在分頁列那一列時,<html> 加上 nav-clash,控制面板改從分頁列下面開始(top 62 px,
-// 規則由這裡放進頁面)。量的時候先拿掉 nav-clash,量的是控制面板原本的位置,才不會來回切換;不用寬度門檻,
+// 規則由這裡放進頁面;控制面板照 --ui-info 放大,分頁列照 --ui,所以除以 --ui-info-rel 換算)。量的時候先拿掉 nav-clash,量的是控制面板原本的位置,才不會來回切換;不用寬度門檻,
 // 分頁列或控制面板變寬變窄都跟得上。手機版(html.mp)、導覽與影片(active() 為 false)不作用。
 // 這一條不受 query 限制,任何視窗大小都會看;navClear: null 關掉。
 export const SMALL_DESKTOP = '(max-width: 1279px), (max-height: 899px)';
-const NAV_CLASH_CSS = 'html.nav-clash:not(.mp):not(.touring):not(.film) #ctl{top:62px}';
+const NAV_CLASH_CSS = 'html.nav-clash:not(.mp):not(.touring):not(.film) #ctl{top:calc(62px / var(--ui-info-rel,1))}';
 
 // 不和任何面板重疊的最大長方形(候選邊界取自面板的邊);面積最大的勝出,上一次的位置附近稍微加分,避免來回跳
 export function largestFreeRect(rects, w, h, prev = null, margin = 10) {

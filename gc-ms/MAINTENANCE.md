@@ -260,6 +260,7 @@ HTML：`#gl`（3D 畫布）、`#tags`（3D 標籤層）、`#lensBtn`（放大鏡
 - JS 用螢幕像素擺的元素，寫位移時除以 `currentCSSZoom`：`updateTags()` 的標籤（碰撞判斷用 `tw`、`th`，也就是 `t.w`、`t.h` 乘上倍數）、`placeLensBtn()` 的按鈕（`bw`、`bh`）、`showTip()` 的提示框。2026-11-06 實測：「ALS 自動進樣器」標籤在 3840×2160 的位置剛好是 1920×1080 的兩倍。
 - 圖表：`fitCanvas()` 與動畫說明 `xpDraw()` 的實際像素乘上 `currentCSSZoom`；`initUI()` 裡層析圖、總覽與質譜的滑鼠事件改用 `ex(e)`、`ey(e)`（`offsetX`、`offsetY` 是螢幕像素，除以 `currentCSSZoom`）。2026-11-06 實測：時間固定在 12 min，1920×1080 與 3840×2160 指在層析圖同一個相對位置都讀到 11.12 min，質譜都讀到 m/z 126。
 - 主樣式表的 vw、vh 除以 `var(--ui,1)`（手機的 `html.mp` 規則除外）；沒有 `currentCSSZoom` 的瀏覽器改用 `uiScale()`（`../assets/render-quality.js`）。3D 的解析度：自動與完整模式的像素預算乘上 `--ui` 的平方，4K 時接近每個 CSS 像素畫一點（60 FPS，RTX 2080 SUPER）。
+- 資訊卡縮小（2026-12-02，使用者要求桌機上的面積約剩原本的 1/3，倍數見 `../assets/ui-scale.css`：`--ui-info` 是 `--ui` 的 0.58 倍、但不小於 0.8 倍，手機與錄影時等於 `--ui`）：`.hud` 照 `--ui`，裡面的讀值卡 `.chips`、說明框 `.story`、控制面板 `.ctl` 與主控台 `.console` 再乘 `--ui-info-rel`，3D 標籤 `.tag` 照 `--ui-info`。桌機的主控台寬度乘 `--ui-info-rel`、放在中間（原本橫跨整個畫面，zoom 之後仍會撐滿那一列、只是變矮）；說明框寬 `min(390px, 100%)`；縮小後在 1 倍時不到 9 px 的小字（讀值卡名稱、控制面板小標與數字、升溫速率按鈕的小字、標籤後半、圖例、主控台底下的小字）改成 11.5 px；中等寬度收進「設定」的控制面板，寬度上限裡的 vw 除以 `--ui-info`；畫布、標籤與提示框的換算用 `cssZoom()`（`../assets/render-quality.js`）。這一頁沒有錄影模式。
 
 ## 英文版（2026-11-06）
 

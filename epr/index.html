@@ -95,7 +95,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 .help .fine{color:var(--muted);font-size:11.5px;margin:0}
 
 /* 底部:EPR 譜與能量圖 */
-.console{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;width:min(820px,calc(100vw / var(--ui,1) - 32px));padding:11px 14px 9px}
+.console{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;width:min(820px,calc(100vw / var(--ui-info,1) - 32px));padding:11px 14px 9px}
 .con-head{display:flex;align-items:baseline;gap:10px;font-size:12.5px;margin-bottom:4px;white-space:nowrap}
 .con-head b{font-weight:700}
 .con-head .s{color:var(--ink-2);overflow:hidden;text-overflow:ellipsis}
@@ -137,7 +137,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 html.touring .ctl,html.touring .help,html.touring .lede,html.touring .note,html.touring .foot{display:none}
 html.touring .cap,html.touring #tourExit,html.touring .titlecard{display:block}
 html.touring .titlecard{display:flex}
-html.touring .cap.withcon{bottom:254px}
+html.touring .cap.withcon{bottom:calc(254px * var(--ui-info-rel,1))}
 /* 導覽中「結束導覽」在右上角:分頁列讓出它的位置(分頁列可以橫向捲動) */
 html.touring:not(.mp) .sitenav{max-width:calc(100vw / var(--ui,1) - 150px)}
 
@@ -250,12 +250,20 @@ html.mp .titlecard .t4{font-size:11px;margin-top:10px}
   #plot{height:120px}
   #zee{height:66px}
   .meters{gap:5px}
-  html.touring .cap.withcon{bottom:214px}
+  html.touring .cap.withcon{bottom:calc(214px * var(--ui-info-rel,1))}
 }
 /* 桌機小螢幕時頁尾的小字會被譜圖面板蓋住,收起來(說明框與片尾字卡都有寫示意) */
 @media (min-width:981px) and (max-width:1359px){.foot{display:none}}
 /* 大螢幕(2K、4K)的放大(見 ../assets/ui-scale.css):面板、字幕、片頭字卡與元件標籤依 --ui 放大;3D 畫布與 CSS2D 的定位層不放大 */
-.hud,.load,.ctl,.help,.console,.foot,.cap,.titlecard,#tourExit,.lbl{zoom:var(--ui,1)}
+.hud,.load,.help,.foot,.cap,.titlecard,#tourExit{zoom:var(--ui,1)}
+/* 資訊卡縮小(2026-12-02,使用者要求桌機上的面積約剩原本的 1/3):控制面板、譜、元件標籤照 --ui-info 放大,
+   左上 .hud 裡的讀值卡與說明框再乘 --ui-info-rel(倍數見 ../assets/ui-scale.css;手機與錄影時和 --ui 相同,版面不變)。
+   這幾個元素裡寫的 vw、vh 要除以 var(--ui-info,1);導覽字幕排在譜上方的高度乘 --ui-info-rel,畫布換算用 cssZoom() */
+.ctl,.console,.lbl{zoom:var(--ui-info,1)}
+.hud .chips,.hud .note{zoom:var(--ui-info-rel,1)}
+/* 桌機:說明框 zoom 之後仍會撐滿標題欄、只是變矮,寬度寫死成原本的 380 px;縮小後在 1 倍時不到 9 px 的小字放大一點 */
+html:not(.mp):not(.film) .hud .note{width:380px}
+html:not(.mp):not(.film) .chip small,html:not(.mp):not(.film) .lbl span,html:not(.mp):not(.film) .grp h6,html:not(.mp):not(.film) .m .t,html:not(.mp):not(.film) .zbtn,html:not(.mp):not(.film) .jab h6{font-size:11.5px}
 </style>
 <script type="importmap">
 {"imports":{
@@ -355,7 +363,7 @@ html.mp .titlecard .t4{font-size:11px;margin-top:10px}
 <button class="btn" id="tourExit" data-en="End tour">結束導覽</button>
 
 <script type="module">
-import { createQualityControls, uiScale } from '../assets/render-quality.js';
+import { createQualityControls, uiScale, cssZoom } from '../assets/render-quality.js';
 import { createCameraNav } from '../assets/camera-nav.js';
 import { createMobilePanels } from '../assets/mobile-panels.js';
 import { createFreeView } from '../assets/free-view.js';
@@ -1190,7 +1198,7 @@ function updateDOM() {
 const plot = el('plot'), tip = el('tip'), zee = el('zee');
 let hoverB = null, plotDrawnAt = -Infinity;
 function fitCanvas(cv) {
-  const dpr = (REC ? 1 : Math.min(devicePixelRatio, 2)) * (cv.currentCSSZoom || uiScale()), w = cv.clientWidth, h = cv.clientHeight; // 面板放大時多畫幾倍像素
+  const dpr = (REC ? 1 : Math.min(devicePixelRatio, 2)) * (cssZoom(cv)), w = cv.clientWidth, h = cv.clientHeight; // 面板放大時多畫幾倍像素
   if (!w) return null;
   if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
   const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
@@ -1299,7 +1307,7 @@ function valueAt(B) {
   }
   return { v: theoryAt(theory(W.sample, W.mod, W.view), B), tag: zhEn('預覽', 'preview') };
 }
-const plotB = e => { const m = plot._map; if (!m) return null; const r = plot.getBoundingClientRect(), pz = plot.currentCSSZoom || uiScale(), px = (e.clientX - r.left) / pz; return { px, py: (e.clientY - r.top) / pz, B: m.x0 + (px - m.Lp) / m.pw * (m.x1 - m.x0), inside: px >= m.Lp && px <= m.Lp + m.pw }; };
+const plotB = e => { const m = plot._map; if (!m) return null; const r = plot.getBoundingClientRect(), pz = cssZoom(plot), px = (e.clientX - r.left) / pz; return { px, py: (e.clientY - r.top) / pz, B: m.x0 + (px - m.Lp) / m.pw * (m.x1 - m.x0), inside: px >= m.Lp && px <= m.Lp + m.pw }; };
 let plotDrag = false;
 plot.addEventListener('pointermove', e => {
   const p = plotB(e); if (!p) return;

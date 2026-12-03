@@ -52,6 +52,25 @@ export function uiScale() {
   return v > 1 ? v : 1;
 }
 
+// 元素在畫面上實際的 CSS zoom(連祖先一起算):畫布多畫幾倍像素、滑鼠座標除回來都用它。有 currentCSSZoom 的瀏覽器直接用,
+// 沒有的(較舊的 Safari)把每一層算出來的 zoom 乘起來。2026-12-02 起資訊卡(控制面板、譜、元件標籤)照 --ui-info 放大,
+// 和 --ui 不一定相同,所以不能再拿 uiScale() 代替
+// 資訊卡的倍數 --ui-info(見 ui-scale.css;手機與錄影時等於 --ui);畫在畫布上的標籤用。沒有載入 ui-scale.css 時是 1
+export function infoScale() {
+  const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ui-info'));
+  return v > 0 ? v : 1;
+}
+
+export function cssZoom(el) {
+  if (el && typeof el.currentCSSZoom === 'number') return el.currentCSSZoom;
+  let z = 1;
+  for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
+    const v = parseFloat(getComputedStyle(e).zoom);
+    if (v > 0) z *= v;
+  }
+  return z;
+}
+
 // 中英切換(assets/i18n.js,2026-11-06);沒有載入 i18n.js 時(測試)一律中文
 const zhEn = globalThis.zhEn ?? ((zh) => zh);
 

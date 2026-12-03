@@ -15,3 +15,19 @@
 @media (min-width:3840px) and (min-height:1900px){:root{--ui:2}}
 @media (min-width:4800px) and (min-height:2375px){:root{--ui:2.5}}
 @media (min-width:5760px) and (min-height:2850px){:root{--ui:3}}
+/* --ui-info(2026-12-02):3D 教材的資訊卡(元件標籤、讀值卡、說明框、控制面板與譜)用的倍數。使用者要求桌機上的面積只剩原本的三分之一左右:
+   是 --ui 的 0.58 倍(面積約 1/3),但不小於 0.8 倍,1080P 與更小的桌機字才不會太小。--ui-info-rel 是 --ui-info ÷ --ui,
+   給本身已經放大 --ui 倍的元素用:.hud 裡的讀值卡與說明框再乘它;字幕、結束鈕這類照 --ui 放大的元素要對齊資訊卡時,用它換算位置。
+   手機與錄影不縮:--ui-info 等於 --ui,--ui-info-rel 是 1。手機看畫面大小(寬 760 或高 500 px 以下,和 mobile-panels.js 的 MOBILE_QUERY 相同;
+   拆開探索與動畫講解直拿時沒有 html.mp),錄影看 html.film。套在哪些元素上由各頁決定 */
+:root{--ui-info:.8;--ui-info-rel:.8}
+@media (min-width:2240px) and (min-height:1108px){:root{--ui-info-rel:.6857}}
+@media (min-width:2560px) and (min-height:1267px){:root{--ui-info-rel:.6}}
+@media (min-width:2880px) and (min-height:1425px){:root{--ui-info:.87;--ui-info-rel:.58}}
+@media (min-width:3200px) and (min-height:1583px){:root{--ui-info:.9667}}
+@media (min-width:3520px) and (min-height:1742px){:root{--ui-info:1.0633}}
+@media (min-width:3840px) and (min-height:1900px){:root{--ui-info:1.16}}
+@media (min-width:4800px) and (min-height:2375px){:root{--ui-info:1.45}}
+@media (min-width:5760px) and (min-height:2850px){:root{--ui-info:1.74}}
+html.mp,html.film{--ui-info:var(--ui,1);--ui-info-rel:1}
+@media (max-width:760px), (max-height:500px){:root{--ui-info:var(--ui,1);--ui-info-rel:1}}

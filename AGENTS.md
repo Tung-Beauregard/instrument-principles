@@ -45,7 +45,7 @@
 6. 英文一起寫：清單的 `nameEn`、`imageAltEn`（圖上有中文字時另做 `-en` 的圖填 `imageEn`），頁面上每一段給人看的中文都有英文（`docs/I18N.md`），`node scripts/check-i18n.mjs` 要通過；2D 教材再跑 `check-i18n-layout.mjs`，有影片模式的 3D 教材跑 `check-i18n-film.mjs`；改既有頁面的英文時跑 `check-i18n-zh.mjs`，中文版一個字、一個樣式都不該變。
 7. 更新 `README.md`、`INSTRUMENTS.md`。W AI Studio 只放本站入口這一張卡片，由入口統一列出各教材，新增教材不另加卡片（使用者 2026-10-08 決定）；入口卡片的介紹或狀態真的需要改時才同步修改。
 
-光學、元素、表面與磁共振的 3D 教材分四區（使用者 2026-11-17 選定，2026-11-19 上線）：光譜（`spec`）有 `spectroscopy/`（光與分子交互作用的總覽）、`uv-vis/`、`ftir/`、`nir/`、`raman/`、`fluorescence/`、`cd/`；元素分析（`elem`）有 `aas/`、`icp/`、`xrf/`；結構與表面（`surface`）有 `xrd/`、`xps/`、`sem/`；磁共振（分類 id 仍是 `nmr`，區名原本是 NMR）有 `nmr/`、`nmr-2d/`、`epr/`。這些都照 `uv-vis/` 的 3D 版型；介面（標題大字、讀值卡、按鈕、元件標籤、章節字、字卡、牆上螢幕）一律用範本的青色，儀器的代表色只用在 3D 的光束與譜圖資料（使用者 2026-11-17 要求風格一致）。這些教材不寫型號，元件以常見機型為例，數字的來源與「示意」標記見 INSTRUMENTS.md。新增其他光譜儀時，仍須確認種類與型號，不得虛構規格、功能或上線日期。手機版照範本：`createMobilePanels` 傳 `squeeze`（導覽中停靠區放不下時要變矮的畫布）、`capFit`、`cardFit`，橫拿時分頁列自己佔一列（2026-11-19，`check-mobile-panels.mjs` 檢查）。
+光學、元素、表面與磁共振的 3D 教材分四區（使用者 2026-11-17 選定，2026-11-19 上線）：光譜（`spec`）有 `spectroscopy/`（光與分子交互作用的總覽）、`uv-vis/`、`ftir/`、`nir/`、`raman/`、`fluorescence/`、`cd/`；元素分析（`elem`）有 `aas/`、`icp/`、`xrf/`；結構與表面（`surface`）有 `xrd/`、`xps/`、`sem/`；磁共振（分類 id 仍是 `nmr`，區名原本是 NMR）有 `nmr/`、`nmr-2d/`、`epr/`。這些都照 `uv-vis/` 的 3D 版型；介面（標題大字、讀值卡、按鈕、元件標籤、章節字、字卡、牆上螢幕）一律用範本的青色，儀器的代表色只用在 3D 的光束與譜圖資料（使用者 2026-11-17 要求風格一致）。這些教材不寫型號，元件以常見機型為例，數字的來源與「示意」標記見 INSTRUMENTS.md。新增其他光譜儀時，仍須確認種類與型號，不得虛構規格、功能或上線日期。手機版照範本：`createMobilePanels` 傳 `squeeze`（導覽中停靠區放不下時要變矮的畫布）、`capFit`、`cardFit`，橫拿時分頁列自己佔一列（2026-11-19，`check-mobile-panels.mjs` 檢查）。桌機的資訊卡也照範本：`.ctl,.console,.lbl{zoom:var(--ui-info,1)}`、`.hud .chips,.hud .note{zoom:var(--ui-info-rel,1)}`，說明框寬度寫死 380 px，和它們位置有關的規則（譜的寬度、導覽字幕的高度）用 `--ui-info`、`--ui-info-rel` 換算（2026-12-02，`check-ui-scale.mjs` 檢查）。
 
 ## 4. 品牌與閱讀體驗
 
@@ -55,7 +55,7 @@
 - 入口卡片只呈現概念圖及儀器名稱。未完成的教材可加「即將加入」，但不提供假連結。
 - 圖片及圖表附可理解的替代文字；操作有鍵盤焦點；主要按鈕在手機上容易觸及。
 - 首頁不使用持續播放的動畫；若日後增加動態效果，需支援 `prefers-reduced-motion`。
-- 檢查 390px、768px、1024×768、1080P（1920×1080）、2K（2560×1440）與 4K（3840×2160）：沒有橫向溢出、字被切掉或按鈕重疊，教材的主體（3D 模型或動畫）不被面板擋住；大螢幕的介面依 `assets/ui-scale.css` 放大（使用者 2026-11-06 要求，做法見 README「畫面大小」）。新加的面板、字幕或標籤要套 `zoom: var(--ui,1)`，裡面的 vw、vh 除以 `var(--ui,1)`，JS 用像素擺放或量大小時換算 `currentCSSZoom`；`scripts/check-ui-scale.mjs` 會檢查。重要資訊不能只在 hover 出現。
+- 檢查 390px、768px、1024×768、1080P（1920×1080）、2K（2560×1440）與 4K（3840×2160）：沒有橫向溢出、字被切掉或按鈕重疊，教材的主體（3D 模型或動畫）不被面板擋住；大螢幕的介面依 `assets/ui-scale.css` 放大（使用者 2026-11-06 要求，做法見 README「畫面大小」）；3D 教材的資訊卡（元件標籤、讀值卡、說明框、控制面板與譜）另用 `--ui-info`，桌機上的面積約剩三分之一（使用者 2026-12-02 要求）。新加的面板、字幕或標籤要套 `zoom: var(--ui,1)`，裡面的 vw、vh 除以 `var(--ui,1)`，JS 用像素擺放或量大小時用 `render-quality.js` 的 `cssZoom()` 換算；`scripts/check-ui-scale.mjs` 會檢查。重要資訊不能只在 hover 出現。
 
 ## 5. 科學內容
 

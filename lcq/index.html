@@ -181,7 +181,15 @@ body.rec #bar,body.rec #lab,body.rec #hint,body.rec #topnav{display:none!importa
 html.immersive #topnav,html.immersive #bar,html.immersive #topnav>*{opacity:0;pointer-events:none}
 /* 大螢幕(2K、4K)的放大(2026-11-06,見 ../assets/ui-scale.css):分頁列、播放列、提示框、操作台、說明視窗與載入畫面依 --ui 放大;
    字幕與片頭畫在畫布上,本來就跟著畫面大小縮放。提示框是 JS 用螢幕像素擺的,擺放時除以 currentCSSZoom;放大的元素裡的 vw、vh 都已除以 var(--ui) */
-#topnav,#bar,#tip,#lab,#about,#hint,#loading{zoom:var(--ui,1)}
+#topnav,#bar,#tip,#about,#hint,#loading{zoom:var(--ui,1)}
+/* 資訊卡縮小(2026-12-02,使用者要求桌機上的面積約剩原本的 1/3;倍數見 ../assets/ui-scale.css):「自己操作」的操作台照 --ui-info 放大,
+   從分頁列下面開始的位置用 --ui-info-rel 換算;3D 標籤與右側的儀器面板畫在畫布上,由 infoRel() 縮小。
+   這一頁沒有 html.mp,手機(寬 760 或高 500 px 以下,和 mobile-panels.js 的 MOBILE_QUERY 相同)與錄影不縮 */
+#lab{zoom:var(--ui,1)}
+@media (min-width:761px) and (min-height:501px){
+  #lab{zoom:var(--ui-info,1);top:calc(62px / var(--ui-info-rel,1))}
+  #lab .scale{font-size:11.5px}
+}
 </style>
 <script type="importmap">
 {
@@ -320,9 +328,9 @@ html.immersive #topnav,html.immersive #bar,html.immersive #topnav>*{opacity:0;po
 <div id="loading"><div class="box"><b data-en="How an ion trap mass spectrometer works">離子阱質譜原理</b><span data-en="Loading the 3D model">正在載入立體模型</span><div class="bar"><i></i></div></div></div>
 
 <script type="module">
-import { createQualityControls, uiScale } from '../assets/render-quality.js';
+import { createQualityControls, uiScale, cssZoom } from '../assets/render-quality.js';
 import { createCameraNav } from '../assets/camera-nav.js';
-import { createRotateHint } from '../assets/mobile-panels.js';
+import { createRotateHint, MOBILE_QUERY } from '../assets/mobile-panels.js';
 const quality = createQualityControls({ host: '#qhost', onChange: () => resize() });
 // ---- core.js ----
 import * as THREE from 'three';
@@ -2101,6 +2109,15 @@ function drawSteps(g, x, y, w, a, steps, cur, prog) {
 const OVS = {
   title: 0, endCard: 0, caption: null, labels: [], hud: {}, hudA: 0, recap: 0, banner: null, scale: null,
 };
+// 資訊卡縮小(2026-12-02,使用者要求桌機上的面積約剩原本的 1/3):桌機上 3D 標籤與右側儀器面板再乘這個倍數。
+// 和 ../assets/ui-scale.css 的 --ui-info 同一個算法(0.58 倍,但不小於 1080P 畫面的 0.8 倍),只是用畫布自己的單位 OV.U 算:
+// 這一頁的 OV.U 看 1920×1080 的比例,和 --ui 的級距不同。小視窗的 OV.U 本來就不到 0.8,不再縮。手機(MOBILE_QUERY,這一頁沒有 html.mp)與錄影照舊
+const INFO_PHONE = matchMedia(MOBILE_QUERY);
+function infoRel() {
+  if (APP.rec || INFO_PHONE.matches) return 1;
+  const u = OV.U / OV.pr;
+  return Math.min(1, Math.max(0.8 / u, 0.58));
+}
 function drawOverlay(story) {
   const g = OV.ctx, { W, H, U, C } = OV;
   // the top tabs and the player bar fade out on short landscape phones (html.immersive): captions move down and
@@ -2113,10 +2130,12 @@ function drawOverlay(story) {
   g.clearRect(0, 0, W, H);
   g.textBaseline = 'alphabetic';
   const landscape = W / H >= 1.15;
-  const hudW = 470 * U, hudX = W - hudW - 34 * U;
+  const K = infoRel(), hudW = 470 * U * K, hudX = W - hudW - 34 * U * K;
   const hudOn = OVS.hudA > 0.01;
   // labels
+  OV.U = U * K;
   for (const L of OVS.labels) drawLabel(g, L);
+  OV.U = U;
   // scale bar
   if (OVS.scale && OVS.scale.a > 0.01) {
     const s = OVS.scale;
@@ -2133,7 +2152,7 @@ function drawOverlay(story) {
     // start below the navigation when the panel column would run under it (portrait, or a narrow landscape window)
     let y = x < OV.navRight ? Math.max(34 * U, OV.navNow) : 34 * U;
     const U0 = OV.U;
-    if (!landscape) OV.U = U0 * 0.8;
+    OV.U = U0 * (landscape ? K : 0.8);
     const gap = 14 * U;
     if (hd.rf > 0.01) y += drawRF(g, x, y, w, a * hd.rf, hd.V, hd.rfNote) + gap;
     if (hd.q > 0.01) y += drawQ(g, x, y, w, a * hd.q, hd.V, hd.species, hd.hide) + gap;
@@ -2970,7 +2989,7 @@ rail.addEventListener('pointermove', (e) => {
   tip.textContent = `${ch.title}  ${fmtT(t)}`;
   tip.style.display = 'block';
   // 提示框有放大(ui-scale.css)時,left、top 也跟著放大,所以寫進去的是螢幕像素除以倍數
-  const r = tip.getBoundingClientRect(), z = tip.currentCSSZoom || uiScale();
+  const r = tip.getBoundingClientRect(), z = cssZoom(tip);
   tip.style.left = `${clamp(e.clientX - r.width / 2, 8, innerWidth - r.width - 8) / z}px`;
   tip.style.top = `${(rail.getBoundingClientRect().top - r.height - 10) / z}px`;
 });
