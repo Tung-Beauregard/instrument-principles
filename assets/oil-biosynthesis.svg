@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" width="440" height="260" fill="none" role="img" aria-label="一片葉子做出的糖分成兩條路:薄荷綠的萜類接成檸檬烯的環,紫色的苯丙烷做出帶苯環的茴香腦,旁邊是一滴精油">
+  <defs>
+    <linearGradient id="leaf" x1="20" y1="226" x2="96" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#2b4d3c"/><stop offset="1" stop-color="#3f7458"/></linearGradient>
+    <linearGradient id="panel" x1="102" y1="36" x2="298" y2="228" gradientUnits="userSpaceOnUse"><stop stop-color="#1f3a2d"/><stop offset="1" stop-color="#11221a"/></linearGradient>
+  </defs>
+  <ellipse cx="224" cy="240" rx="196" ry="11" fill="#050e0c" opacity=".45"/>
+  <!-- 左:葉子,琥珀色的點是油點 -->
+  <path d="M30 226C8 168 40 88 92 48C100 108 78 188 30 226Z" fill="url(#leaf)" stroke="#78c99e" stroke-width="1.6"/>
+  <g stroke="#78c99e" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"><path d="M30 226Q58 140 92 48"/><path d="M44.4 182.6L27 168M44.4 182.6L60 171M59.5 138.5L39 124M59.5 138.5L76 127M75.4 93.6L59 80M75.4 93.6L86 83"/></g>
+  <g fill="#ffd166" opacity=".85"><circle cx="40" cy="203" r="2.4"/><circle cx="49" cy="157" r="2.8"/><circle cx="66" cy="112" r="2.6"/><circle cx="71" cy="152" r="2.2"/><circle cx="82" cy="70" r="2"/></g>
+  <path d="M88 136H110" stroke="#ffd166" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 5"/>
+  <!-- 中:路徑樹狀圖,上面一枝是萜類、下面一枝是苯丙烷 -->
+  <rect x="102" y="36" width="196" height="192" rx="20" fill="url(#panel)" stroke="#6f9f86" stroke-width="1.6"/>
+  <g stroke="#4f8f74" stroke-opacity=".28" stroke-width="1"><path d="M102 84H298M102 132H298M102 180H298M150 36V228M200 36V228M250 36V228"/></g>
+  <g stroke-width="2.2" stroke-linecap="round"><path d="M216 92C228 92 228 104 240 104" stroke="#3c684b"/><path d="M216 180C228 180 228 204 240 204" stroke="#4a4566"/><path d="M152 136C164 136 164 92 176 92M216 92C228 92 228 64 240 64" stroke="#a5f3cd"/><path d="M152 136C164 136 164 180 176 180M216 180C228 180 228 166 240 166" stroke="#c4b5ff"/></g>
+  <g><rect x="176" y="84" width="40" height="16" rx="4" fill="#0b1910" stroke="#a5f3cd" stroke-width="1.8"/><rect x="183" y="88.6" width="22" height="2.6" rx="1.3" fill="#d5ddd9" fill-opacity="0.75"/><rect x="183" y="93.4" width="14" height="2.2" rx="1.1" fill="#d5ddd9" fill-opacity="0.4"/><rect x="240" y="56" width="40" height="16" rx="4" fill="#0b1910" stroke="#a5f3cd" stroke-width="1.8"/><rect x="247" y="60.6" width="22" height="2.6" rx="1.3" fill="#d5ddd9" fill-opacity="0.75"/><rect x="247" y="65.4" width="14" height="2.2" rx="1.1" fill="#d5ddd9" fill-opacity="0.4"/><rect x="240" y="96" width="40" height="16" rx="4" fill="#0b1910" stroke="#3c684b" stroke-width="1.4"/><rect x="247" y="100.6" width="18" height="2.6" rx="1.3" fill="#d5ddd9" fill-opacity="0.4"/><rect x="247" y="105.4" width="11" height="2.2" rx="1.1" fill="#d5ddd9" fill-opacity="0.22"/><rect x="176" y="172" width="40" height="16" rx="4" fill="#0b1910" stroke="#c4b5ff" stroke-width="1.8"/><rect x="183" y="176.6" width="22" height="2.6" rx="1.3" fill="#d5ddd9" fill-opacity="0.75"/><rect x="183" y="181.4" width="14" height="2.2" rx="1.1" fill="#d5ddd9" fill-opacity="0.4"/><rect x="240" y="158" width="40" height="16" rx="4" fill="#0b1910" stroke="#c4b5ff" stroke-width="1.8"/><rect x="247" y="162.6" width="22" height="2.6" rx="1.3" fill="#d5ddd9" fill-opacity="0.75"/><rect x="247" y="167.4" width="14" height="2.2" rx="1.1" fill="#d5ddd9" fill-opacity="0.4"/><rect x="240" y="196" width="40" height="16" rx="4" fill="#0b1910" stroke="#4a4566" stroke-width="1.4"/><rect x="247" y="200.6" width="18" height="2.6" rx="1.3" fill="#d5ddd9" fill-opacity="0.4"/><rect x="247" y="205.4" width="11" height="2.2" rx="1.1" fill="#d5ddd9" fill-opacity="0.22"/></g>
+  <rect x="112" y="125" width="40" height="22" rx="5" fill="#0b1910" stroke="#d5ddd9" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <path d="M132 129.6L137.5 132.8L137.5 139.2L132 142.4L126.5 139.2L126.5 132.8Z" stroke="#d5ddd9" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- 右上:檸檬烯(薄荷綠的是雙鍵) -->
+  <g stroke="#d5ddd9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M362 67L376.7 75.5L376.7 92.5L362 101L347.3 92.5L347.3 75.5Z"/><path d="M362 67L362 50M362 101L362 118L376.7 126.5M362 118L347.3 126.5"/></g>
+  <g stroke="#a5f3cd" stroke-width="2.4" stroke-linecap="round"><path d="M361.8 71.7L351.5 77.7M363.7 123.2L374 129.2"/></g>
+  <path d="M284 64L338 76" stroke="#a5f3cd" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <!-- 右下:茴香腦(紫色的是苯環與雙鍵,紅點是氧) -->
+  <g stroke="#d5ddd9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M383 186L374.5 200.7L357.5 200.7L349 186L357.5 171.3L374.5 171.3Z"/><path d="M349 186L334.3 177.5L319.6 186M383 186L397.7 177.5L412.4 186L427.2 177.5"/></g>
+  <g stroke="#c4b5ff" stroke-width="2.4" stroke-linecap="round"><path d="M378.3 186.2L372.3 196.5M359.7 196.5L353.7 186.2M360.1 175.3L371.9 175.3M399.4 182.7L409.7 188.7"/></g>
+  <circle cx="334.3" cy="177.5" r="4.2" fill="#ff8f7a"/>
+  <path d="M284 166L312 179" stroke="#c4b5ff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <!-- 一滴精油 -->
+  <path d="M414 96Q427 114 427 124A13 13 0 1 1 401 124Q401 114 414 96Z" fill="#ffd166" fill-opacity=".22" stroke="#ffd166" stroke-width="1.6"/>
+  <path d="M408 121Q408 114 412 108" stroke="#ffd166" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

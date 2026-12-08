@@ -419,6 +419,20 @@
       "href": "./terpene-synthase/"
     },
     {
+      "id": "oil-biosynthesis",
+      "name": "精油成分的生合成",
+      "nameEn": "Essential oil biosynthesis",
+      "categories": [
+        "bio"
+      ],
+      "status": "ready",
+      "theme": "blue",
+      "image": "./assets/oil-biosynthesis.svg",
+      "imageAlt": "一片葉子做出的糖分成兩條路:薄荷綠的萜類接成檸檬烯的環,紫色的苯丙烷做出帶苯環的茴香腦,旁邊是一滴精油",
+      "imageAltEn": "Sugar made in a leaf splits into two routes: the mint terpenoid branch closes into the ring of limonene, the lavender phenylpropanoid branch makes anethole with its benzene ring, and a drop of essential oil sits beside them",
+      "href": "./oil-biosynthesis/"
+    },
+    {
       "id": "crispr",
       "name": "CRISPR 基因編輯",
       "nameEn": "CRISPR gene editing",

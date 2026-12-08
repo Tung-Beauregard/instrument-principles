@@ -22,8 +22,12 @@ const shotsAt = argv.includes('--shots') ? path.resolve(argv[argv.indexOf('--sho
 const names = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--shots');
 const BROWSER = process.env.CHECK_BROWSER || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const { instruments } = JSON.parse(fs.readFileSync(path.join(root, 'content/instruments.json'), 'utf8'));
+// 互動探索頁(2026-12-03 起的精油生合成):SVG 的路徑圖與播放器,沒有章節、__lesson 與畫布,這個檢查不適用;
+// 它的英文由 check-i18n.mjs 檢查,版面怎麼看寫在 oil-biosynthesis/MAINTENANCE.md
+const EXPLORERS = new Set(['oil-biosynthesis']);
+for (const n of names) if (EXPLORERS.has(n)) console.log(`${n}:互動探索頁,這個檢查不適用(見 ${n}/MAINTENANCE.md)`);
 const lessons = instruments.filter((i) => i.status === 'ready' && i.categories.some((c) => ['bio', 'bio-adv', 'fg'].includes(c))).map((i) => i.href.replace(/^\.\/|\/$/g, ''))
-  .filter((n) => !names.length || names.includes(n));
+  .filter((n) => !EXPLORERS.has(n) && (!names.length || names.includes(n)));
 const W = 960, H = 540, CJK = /[\u3400-\u9fff]/;
 const READ_CPS = 17, MIN_RATE = 0.35; // 和 assets/bio-lesson.js 相同
 

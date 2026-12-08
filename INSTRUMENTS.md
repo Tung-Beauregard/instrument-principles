@@ -1620,7 +1620,7 @@ HPLC 成分的 kw 與 S、茨維特色帶的速度、GC 與 HPLC 的外觀都是
 
 ## 生化原理
 
-入口的「生化原理」一區(2026-10-26 起)用 2D 動畫講分子生物學與生物化學的實驗原理,共十份,共用 `assets/bio-lesson.js`(播放器)、`assets/bio-draw.js`(畫圖)與 `assets/bio-lesson.css`(版面),不需要 WebGL。每份分成幾章,有字幕與「自己調整」的選項;章節代號就是網址的 `#`。動畫裡的序列、濃度、峰的位置多半是示意,各節分別列出哪些數值有來源、哪些是示意。程式結構見各資料夾的 MAINTENANCE.md。2026-10-27 起,其中七份在最後加了「進階」章節(各節最後的「進階章節」)。
+入口的「生化原理」一區(2026-10-26 起)用 2D 動畫講分子生物學與生物化學的實驗原理,共十份,共用 `assets/bio-lesson.js`(播放器)、`assets/bio-draw.js`(畫圖)與 `assets/bio-lesson.css`(版面),不需要 WebGL。每份分成幾章,有字幕與「自己調整」的選項;章節代號就是網址的 `#`。動畫裡的序列、濃度、峰的位置多半是示意,各節分別列出哪些數值有來源、哪些是示意。程式結構見各資料夾的 MAINTENANCE.md。2026-10-27 起,其中七份在最後加了「進階」章節(各節最後的「進階章節」)。2026-12-03 起另有一份互動頁「精油成分的生合成」,不分章節、不用共用播放器,見下面那一節。
 
 ### 中心法則(`central-dogma/`)
 
@@ -2052,6 +2052,132 @@ His 標籤與 IMAC(Bornhorst 等 2000):組胺酸是和固定化金屬結合最�
 - Hyatt DC, Croteau R 2005, Arch Biochem Biophys 439:222–233(冷杉 pinene 合成酶的突變,只讀到摘要,摘要沒有寫 C372S、F579W 的結果):https://doi.org/10.1016/j.abb.2005.05.017
 - GenBank ABW80964(紅檜 α-pinene 合成酶,未發表的序列登錄):https://www.ncbi.nlm.nih.gov/protein/ABW80964.1
 - NIST Chemistry WebBook 質譜:geraniol https://webbook.nist.gov/cgi/cbook.cgi?ID=C106241&Mask=200 ;linalool https://webbook.nist.gov/cgi/cbook.cgi?ID=C78706&Mask=200 ;β-pinene https://webbook.nist.gov/cgi/cbook.cgi?ID=C127913&Mask=200
+
+### 精油成分的生合成(`oil-biosynthesis/`)
+
+網頁:https://tung-beauregard.github.io/instrument-principles/oil-biosynthesis/
+
+精油裡常見的成分怎麼從糖做出來。生化原理分區的互動頁(2026-12-03),不分章節:左邊是可以點的路徑圖,右邊的播放器一步一步播放分子怎麼接上、拆下,是哪一個酵素做的。「樹狀圖」從葡萄糖分成萜類(5 碳的 IPP 與 DMAPP 接成 GPP、FPP)與苯丙烷(從胺基酸苯丙胺酸開始)兩支;「關聯圖」把植物、精油成分與共同來源(中間物)連起來,點一個就亮起和它有關的,並寫出含量與出處。
+
+- 28 種精油成分:單萜 12 種(檸檬烯、α-蒎烯、β-蒎烯、α-萜品醇、1,8-桉葉油醇、萜品烯-4-醇、γ-萜品烯、百里酚、冰片、樟腦、沈香醇、香葉醇)、倍半萜 8 種(橙花叔醇、α-葎草烯、β-石竹烯、石竹烯氧化物、欖香醇、δ-杜松烯、杜松醇類、柏木醇)、苯丙烷 8 種(肉桂醛、乙酸肉桂酯、丁香酚、甲基丁香酚、異丁香酚、胡椒酚、草蒿腦、茴香腦)。
+- 樹狀圖 61 個節點、57 步、118 個小步驟,每個小步驟 2.6 秒;每一步標出酵素(縮寫與名稱列在樹狀圖左上的「酵素縮寫」),不靠酵素或酵素還沒找到的步驟直接寫明。
+- 關聯圖 15 種植物(實驗室常分析的月桃、樟樹、紅檜、扁柏、土肉桂、臺灣杉排在上面一組)、26 種成分、18 個共同來源,植物含量 45 筆。
+- 可以自己調:顯示碳的編號、依來源上色(萜類的碳來自哪一個 IPP 或 DMAPP);「從頭播到這裡」連續播到選的成分;關聯圖可以只看萜類或苯丙烷。
+- 文字以台灣高中畢業看得懂為準。碳的編號一律照 GPP、FPP(萜類)或苯環加側鏈(苯丙烷:苯環 1 號接側鏈,側鏈 7 到 9 號),和產物自己的化學名稱裡的編號不同。
+
+#### 原理重點
+
+- 兩條路:萜類由 5 碳的 IPP 與 DMAPP 接成,GPP(10 碳)做單萜、FPP(15 碳)做倍半萜(Bohlmann 1998)。苯丙烷從苯丙胺酸開始,經 PAL、C4H、4CL、HCT、C3′H、CCoAOMT、CCR、CAD 做到松柏醇,松柏醇也是木質素的原料(Fraser & Chapple 2011)。頁面把 HCT 與 C3′H 畫成一步,實際上要先把分子接到莽草酸上。
+- 單萜的環:萜類合成酶把焦磷酸拉走,GPP 先換成 LPP、轉身,焦磷酸再離開,1、6 號碳接成 α-萜品基陽離子;再接出四員環是蒎基陽離子,焦磷酸接回來是冰片基二磷酸;正電荷放掉 H⁺ 是烯類,接上水是醇類(Christianson 2017)。沈香醇與香葉醇直接從 GPP 接水:沈香醇合成酶不用 LPP 當原料(Pichersky 1995),香葉醇的氧來自水(Iijima 2004)。1,8-桉葉油醇是 α-萜品醇的氧再接回環上,醚的氧來自水(Croteau 1994)。
+- 不靠酵素或還沒找全的單萜:茶樹的萜類合成酶做出檜烯水合物,它不靠酵素就會變成萜品烯-4-醇(Padovan 2017);用重氧水蒸餾,嫩葉的萜品烯-4-醇約六成是蒸餾時才生成(Cornwell 1995),所以名牌寫「多半不靠酵素」。冰片的氧是 GPP 原本的氧,焦磷酸搬家時一路帶著(Croteau 1985);冰片基二磷酸分兩刀切,第一刀是砂仁的 Nudix 水解酶 WvNUDX24(Yang 2024),第二刀的磷酸酶還沒找到;冰片脫氫酶用 NAD⁺ 把冰片變成樟腦(樟樹的 CcBDH3,Ma R 2021)。百里酚是 γ-萜品烯經 P450 接上 OH、SDR 氧化成酮,最後環自己變成苯環,對傘花烴不是中間物(Krause 2021)。
+- 橙花叔醇:和沈香醇的做法一樣,只是鏈長了 5 個碳,焦磷酸離開 FPP 的 1 號碳,水接到 3 號碳;樟樹(Wang 2022)與土肉桂(Lin 2014)有些沈香醇合成酶也會把 FPP 做成橙花叔醇。
+- 葎草烯與石竹烯:FPP 的焦磷酸離開,1 號碳接上 11 號碳是葎草烯基陽離子(11 員環);9 號碳放掉 H⁺ 是 α-葎草烯(紅球薑的 ZSS1,Yu 2008);2、10 號碳再接出四員環、15 號碳放掉 H⁺ 是 β-石竹烯(Christianson 2017;黃花蒿的 β-石竹烯合成酶,Cai 2002)。石竹烯氧化物是 6、7 號碳之間的雙鍵接上一個氧成環氧,多半是 β-石竹烯在空氣中氧化而來(Sköld 2006),沒有找到做它的植物酵素。
+- 欖香醇:1 號碳接上 10 號碳是大根香葉二烯基陽離子(10 員環,正電荷在 11 號碳),水接到 11 號碳是 hedycaryol;hedycaryol 受熱(蒸餾、GC 注射口)時鍵重新排列(Cope 重排),變成欖香醇(Xu & Dickschat 2022)。楊樹的 hedycaryol 合成酶,GC 注射口越熱,測到的欖香醇越多(Irmisch 2014)。所以精油成分表上的欖香醇可看成兩者合計。紅檜的 Cf-GerA 做大根香葉烯 A(Hong 2022)。
+- 杜松烷類:頁面畫的是先接 1、10 號碳(大根香葉二烯基陽離子),1 號碳的氫搬到 11 號碳,1、6 號碳再接成第二個環,正電荷在 7 號碳;δ-杜松烯是 6 號碳放掉 H⁺,杜松醇類是水接到 7 號碳。δ-杜松烯合成酶也可能先接 1、6 號碳(Loizzi 2019),這條路還沒有定論,頁面有寫;不管哪一條,2、3 號碳之間的雙鍵都要從反式轉成順式。α-杜松醇、T-杜松醇、T-依蘭油醇、δ-杜松醇原子的接法相同、差在立體,合成一個「杜松醇類」節點;沒有查到確切做這幾種杜松醇的酵素,名牌只寫萜類合成酶。
+- 柏木醇:FPP 的焦磷酸先換到 3 號碳(NPP),鏈轉身,1、6 號碳接成沒藥基陽離子(正電荷在 7 號碳);6 號碳的氫搬到 7 號碳,10、11 號碳之間的雙鍵接上 6 號碳成螺環(菖蒲烯基陽離子,正電荷在 11 號碳),2 號碳接上 11 號碳成柏木基陽離子(正電荷在 3 號碳),最後水接到 3 號碳(Noel 2010)。臺灣杉的 TcTPS6 是柏木醇合成酶(Ma LT 2019)。
+- 苯丙烯:丁香酚與異丁香酚由松柏醇乙酸酯還原而來(Koeduka 2006)。先在醇上接一個乙醯基(矮牽牛的 CFAT,Dexter 2007;羅勒的 CAAT1,Dhar 2020),乙酸根離開成醌甲基化物(從丁香酚合成酶的結構推測,Louie 2007),NADPH 的氫接在 7 號碳是丁香酚(雙鍵在鏈的末端),接在 9 號碳是異丁香酚(Koeduka 2008)。胡椒酚與對丙烯基苯酚走同一套,原料換成對香豆醇乙酸酯(羅勒的胡椒酚,Vassão 2006;蘋果的 MdAAT1 做出對香豆醇乙酸酯,Yauk 2017;洋茴香的 AIS1,Koeduka 2009),氫接在哪個碳是依產物與相近的酵素推論的。最後 O-甲基轉移酶用 SAM 在 OH 上接甲基:甲基丁香酚與草蒿腦(羅勒的 EOMT 與 CVOMT,Gang 2002)、茴香腦(洋茴香的 AIMT1,Koeduka 2009)。
+- 肉桂醛:肉桂酸接上 CoA 成肉桂醯 CoA(肉桂的 Cc4CL3 偏好肉桂酸,Ye 2026),CCR 還原成肉桂醛(肉桂的 CcCCR1,Ye 2024);土肉桂肉桂醛型與 4CL 基因見 Hsu 2012。肉桂醛再由 CAD 還原成肉桂醇(肉桂屬還沒有鑑定出是哪一個),接上乙醯基是乙酸肉桂酯,這個醯基轉移酶還沒找到。
+- 化學型:同一種植物,不同的樹主成分可以完全不同(樟樹、土肉桂,見下面的含量);樟樹的 CcTPS16 是 1,8-桉葉油醇合成酶(Wang 2022)。
+
+#### 數值與示意
+
+有出處(關聯圖的植物含量;含量會隨產地、部位、季節與蒸餾方法改變,這裡是所引文獻的結果):
+
+- 月桃(Alpinia zerumbet):臺灣的葉油以樟腦為主(31.6%),萜品烯-4-醇、1,8-桉葉油醇各 1–10%;斐濟、印度、巴西的葉油以萜品烯-4-醇為主(28–41%),1,8-桉葉油醇印度 19%、斐濟 13%;南投的種子油 β-蒎烯 30.5%,另一個主成分是檜烯 33.9%(Nishidono 2024)。
+- 樟樹(Cinnamomum camphora,葉):臺灣 44 棵(Chen WH 2024):樟腦型 24 棵平均 66.8%(48–75%)、沈香醇型 8 棵平均 76.9%、倍半萜型 12 棵的橙花叔醇 16.5–47.4%。中國 974 棵裡 281 棵以 1,8-桉葉油醇為主(12–65%),極少數以甲基丁香酚為主(84–88%)(Zhang 2023);江西有以冰片為主的樹(27–77%)(Wang 2022)。
+- 紅檜(Chamaecyparis formosensis):葉油以 α-蒎烯為主(72–83%,Su 2006;Chen YJ 2025),α-葎草烯 2.0%(Su 2006);枝條精油的 T-依蘭油醇 21.6%、欖香醇 15.0%、α-杜松醇 12.4%(另有頁面沒有畫的 β-桉葉油醇 25.1%,Ho 2012);心材精油的欖香醇 9.2%、δ-杜松烯 5.3%(Chung 2018)。
+- 扁柏(Chamaecyparis obtusa var. formosana):木材精油的 α-萜品醇 19.4%、冰片 16%、T-依蘭油醇 16.9%、α-杜松醇 10.9%(Chien 2014);心材精油的 α-杜松醇 26.4%,T-杜松醇、T-依蘭油醇與 δ-杜松醇在 GC 上擠成一個峰,合計 21.5%(Chung 2018)。
+- 土肉桂(Cinnamomum osmophloeum,葉):肉桂醛型最高約 95%、乙酸肉桂酯型 41–61%、沈香醇型 87–96%、樟腦型 44–58%(Damasceno 2025 的整理,化學型的數字取自 Cheng SS 2006 等);沈香醇型的沈香醇幾乎都是 S-(+)(Cheng BH 2012)。
+- 臺灣杉(Taiwania cryptomerioides):葉油的檸檬烯 44.5%、α-蒎烯 14.4%,石竹烯氧化物 8.5%、比 β-石竹烯(1.3%)還多(Su 2006);心材精油的 α-杜松醇 28.0%、T-杜松醇加 T-依蘭油醇 23.5%、柏木醇 16.3%、δ-杜松烯 7.6%(Chung 2018);TcTPS16 做出 β-蒎烯(Ma LT 2021),TcTPS6 是柏木醇合成酶(Ma LT 2019)。
+- 柑橘(果皮):甜橙、苦橙、橘子、葡萄柚的檸檬烯 65–96%(Dosoky 2018);檸檬的檸檬烯 51–60%、γ-萜品烯 10–13%、β-蒎烯 7–17%(Luciardi 2021;Djenane 2015);橘子的 γ-萜品烯 14%(Sutthanont 2010)。
+- 茶樹(Melaleuca alternifolia,葉):國際標準 ISO 4730:2017 規定萜品烯-4-醇至少 35%、1,8-桉葉油醇最多 10%(Nascimento 2023);2004 年版的範圍 γ-萜品烯 10–28%、α-萜品醇 1.5–8%(Carson 2006)。ISO 標準本身沒有讀過。
+- 藍桉(Eucalyptus globulus,葉)的 1,8-桉葉油醇 63.1%(Čmiková 2023);百里香(Thymus vulgaris)的百里酚 52–62%(Bakó 2023);玫瑰草(Cymbopogon martini)的香葉醇 80% 以上(Santamarta 2021);八角(Illicium verum)果實精油的反式茴香腦 89.5%(Huang 2010)。
+- 黑胡椒(Piper nigrum,果實):β-石竹烯 51.1%(Andriana 2019),另一個品種只有 0.5–22%(Feitosa 2024)。丁香(Syzygium aromaticum,花苞):丁香酚至少一半、常見 67–89%,β-石竹烯 0.9–25%(Haro-González 2021)。羅勒(Ocimum basilicum):希臘產的甜羅勒草蒿腦 74.9%(Fitsiou 2016);甜羅勒做的苯丙烯以丁香酚和胡椒酚為主,依品種而不同(Dhar 2020)。
+
+示意(頁尾的示意說明也有寫):
+
+- 分子都畫成平面,原子的位置、角度與轉身的動作是示意,鍵長不按比例;十員、十一員環裡的反式雙鍵畫成多邊形的一邊(實際上環是扭著的);柏木烷是立體的橋環,畫成平面的七角形加一個五員環;杜松烷類 2、3 號碳之間雙鍵的順反在平面圖上看不出來,說明文字有寫。
+- 碳的編號照 GPP、FPP 與苯環加側鏈,和產物自己的化學名稱裡的編號不同(萜品烯-4-醇的「4」是化學名稱自己的編號)。
+- 醌甲基化物是從酵素結構推測的中間物;胡椒酚與對丙烯基苯酚兩條路,氫接在哪個碳是依產物與相近的酵素推論的;HCT 與 C3′H 畫成一步。
+- 乙酸肉桂酯的醯基轉移酶、冰片第二刀的磷酸酶還沒找到,名牌照實寫;杜松醇類的名牌只寫萜類合成酶。
+- 每個小步驟 2.6 秒、版面、顏色與樹狀圖的排法。
+
+教學示意:路徑與酵素依所引文獻畫成,含量是文獻的結果,不是實驗室的實測,也不能當成某一批精油的規格。
+
+#### 技術
+
+單一 HTML 檔(oil-biosynthesis/index.html),畫面是頁面自己用 SVG 畫的路徑圖與分子動畫,只沿用 assets/bio-lesson.css 的版面與分頁列、assets/i18n.js 的中英切換;沒有用共用播放器 assets/bio-lesson.js 與 canvas,不需要 WebGL,不需要建置,不使用到站人數計數。入口卡片概念圖 assets/oil-biosynthesis.svg,分享預覽 assets/og/oil-biosynthesis.jpg。程式分區與修改方式見 oil-biosynthesis/MAINTENANCE.md。
+
+#### 來源連結
+
+標「只讀到摘要」的,查證時打不開全文,內容依摘要(或所引的綜述)寫;沒有標的,有些只有 doi 的舊文獻當時也沒有逐頁核對全文。
+
+生合成路徑與酵素:
+
+- Christianson DW 2017, Chem Rev 117(17):11570–11648:https://pmc.ncbi.nlm.nih.gov/articles/PMC5599884/
+- Bohlmann J, et al. 1998, Proc Natl Acad Sci USA 95(8):4126–4133:https://pmc.ncbi.nlm.nih.gov/articles/PMC22453/
+- Pichersky E, et al. 1995, Arch Biochem Biophys 316:803–807(沈香醇合成酶不用 LPP,只讀到摘要):https://doi.org/10.1006/abbi.1995.1107
+- Iijima Y, et al. 2004, Plant Physiol 134(1):370–379(香葉醇的氧來自水,只讀到摘要):https://pmc.ncbi.nlm.nih.gov/articles/PMC316316/
+- Croteau R, et al. 1994, Arch Biochem Biophys 309:184–192(1,8-桉葉油醇合成酶,醚的氧來自水):https://doi.org/10.1006/abbi.1994.1101
+- Wang XD, et al. 2022, Hortic Res 9:uhac216(樟樹基因體、CcTPS16、江西的化學型):https://pmc.ncbi.nlm.nih.gov/articles/PMC9720445/
+- Krause ST, et al. 2021, Proc Natl Acad Sci USA 118(52):e2110092118(百里酚):https://pmc.ncbi.nlm.nih.gov/articles/PMC8719858/
+- Padovan A, et al. 2017, BMC Plant Biol 17:160(茶樹的萜類合成酶):https://pmc.ncbi.nlm.nih.gov/articles/PMC5628445/
+- Cornwell CP, et al. 1995, J Essent Oil Res 7:613–620(重氧水蒸餾的萜品烯-4-醇):https://doi.org/10.1080/10412905.1995.9700515
+- Croteau RB, et al. 1985, Biochemistry 24:7077–7085(冰片的氧):https://doi.org/10.1021/bi00346a009
+- Yang P, et al. 2024, Plant J 118:1218–1231(WvNUDX24):https://doi.org/10.1111/tpj.16669
+- Ma R, et al. 2021, Plant Physiol Biochem 158:363–371(樟樹的冰片脫氫酶 CcBDH3,只讀到摘要):https://doi.org/10.1016/j.plaphy.2020.11.023
+- Ma LT, et al. 2021, Plants 10(11):2404(臺灣杉 TcTPS13 到 16):https://pmc.ncbi.nlm.nih.gov/articles/PMC8625326/
+- Lin YL, et al. 2014, Tree Genet Genomes 10:75–86(土肉桂的 S-(+)-沈香醇合成酶,只讀到摘要):https://doi.org/10.1007/s11295-013-0665-1
+- Cai Y, et al. 2002, Phytochemistry 61:523–529(黃花蒿的 β-石竹烯合成酶,只讀到摘要):https://doi.org/10.1016/s0031-9422(02)00265-0
+- Sköld M, et al. 2006, Food Chem Toxicol 44(4):538–545(β-石竹烯的空氣氧化,只讀到摘要):https://doi.org/10.1016/j.fct.2005.08.028
+- Yu F, et al. 2008, Planta 227(6):1291–1299(紅球薑的 ZSS1,只讀到摘要):https://doi.org/10.1007/s00425-008-0700-x
+- Xu H, Dickschat JS 2022, Chem Eur J 28(26):e202200405(hedycaryol 與欖香醇):https://pmc.ncbi.nlm.nih.gov/articles/PMC9310801/
+- Irmisch S, et al. 2014, BMC Plant Biol 14:270(楊樹的 hedycaryol 合成酶與注射口溫度):https://pmc.ncbi.nlm.nih.gov/articles/PMC4197230/
+- Hong CY, et al. 2022, Plant Sci 321:111315(紅檜的倍半萜合成酶,只讀到摘要):https://doi.org/10.1016/j.plantsci.2022.111315
+- Loizzi M, et al. 2019, Org Biomol Chem 17(5):1206–1214(δ-杜松烯合成酶的兩條路):https://pmc.ncbi.nlm.nih.gov/articles/PMC6369673/
+- Noel JP, et al. 2010, ACS Chem Biol 5(4):377–392(柏木烷的三個環):https://pmc.ncbi.nlm.nih.gov/articles/PMC2860371/
+- Ma LT, et al. 2019, Plant Sci 289:110277(臺灣杉的 TcTPS6,只讀到摘要):https://doi.org/10.1016/j.plantsci.2019.110277
+- Fraser CM, Chapple C 2011, Arabidopsis Book 9:e0152:https://pmc.ncbi.nlm.nih.gov/articles/PMC3268504/
+- Koeduka T, et al. 2006, Proc Natl Acad Sci USA 103(26):10128–10133(EGS、IGS):https://pmc.ncbi.nlm.nih.gov/articles/PMC1502517/
+- Louie GV, et al. 2007, PLoS ONE 2(10):e993(丁香酚合成酶的結構):https://pmc.ncbi.nlm.nih.gov/articles/PMC1991597/
+- Koeduka T, et al. 2008, Plant J 54(3):362–374(異丁香酚合成酶):https://pmc.ncbi.nlm.nih.gov/articles/PMC2741023/
+- Dexter R, et al. 2007, Plant J 49(2):265–275(矮牽牛的 CFAT):https://doi.org/10.1111/j.1365-313X.2006.02954.x
+- Dhar N, et al. 2020, J Exp Bot 71(12):3638–3652(羅勒的 CAAT1):https://pmc.ncbi.nlm.nih.gov/articles/PMC7307857/
+- Gang DR, et al. 2002, Plant Cell 14(2):505–519(羅勒的 EOMT 與 CVOMT):https://pmc.ncbi.nlm.nih.gov/articles/PMC152928/
+- Vassão DG, et al. 2006, Org Biomol Chem 4(14):2733–2744(羅勒的胡椒酚):https://doi.org/10.1039/b605407b
+- Yauk YK, et al. 2017, Plant J 91(2):292–305(蘋果的 MdAAT1):https://doi.org/10.1111/tpj.13564
+- Koeduka T, et al. 2009, Plant Physiol 149(1):384–394(洋茴香的 AIS1 與 AIMT1):https://pmc.ncbi.nlm.nih.gov/articles/PMC2613694/
+- Ye P, et al. 2024, Planta 259(6):138(肉桂的 CcCCR1,只讀到摘要):https://doi.org/10.1007/s00425-024-04419-w
+- Ye P, et al. 2026, Plant Commun:102119(肉桂的 Cc4CL3,近期發表,只讀到摘要):https://doi.org/10.1016/j.xplc.2026.102119
+- Hsu KH, et al. 2012, Holzforschung 66(7):897–904(土肉桂肉桂醛型與 4CL 基因,只讀到摘要):https://doi.org/10.1515/hf-2012-0010
+
+植物的成分:
+
+- Nishidono Y, et al. 2024, Molecules 29(12):2845(月桃的綜述):https://pmc.ncbi.nlm.nih.gov/articles/PMC11206972/
+- Chen WH, et al. 2024, Heliyon 10(9):e30628(臺灣 44 棵樟樹):https://pmc.ncbi.nlm.nih.gov/articles/PMC11079393/
+- Zhang T, et al. 2023, Molecules 28(3):973(中國 974 棵樟樹):https://pmc.ncbi.nlm.nih.gov/articles/PMC9919661/
+- Su YC, et al. 2006, Flavour Fragr J 21(3):447–452(臺灣五種原生針葉樹的葉油):https://doi.org/10.1002/ffj.1685
+- Chen YJ, et al. 2025, BioResources 20(4):9332–9347(紅檜與扁柏的葉油):https://doi.org/10.15376/biores.20.4.9332-9347
+- Chien TC, et al. 2014, Nat Prod Commun 9(5):723–726(扁柏木材精油,只讀到摘要):https://pubmed.ncbi.nlm.nih.gov/25026733/
+- Chung MJ, et al. 2018, J Wood Sci 64(6):823–835(紅檜、扁柏、臺灣杉心材精油):https://doi.org/10.1007/s10086-018-1773-1
+- Ho CL, et al. 2012, Nat Prod Commun 7(7):933–936(紅檜枝條精油):https://pubmed.ncbi.nlm.nih.gov/22908586/
+- Damasceno ROS, et al. 2025, Plants 14(4):562(土肉桂的綜述):https://pmc.ncbi.nlm.nih.gov/articles/PMC11859615/
+- Cheng SS, et al. 2006, Bioresour Technol 97(2):306–312(土肉桂葉油的六種化學型,只讀到摘要,數字取自 Damasceno 2025 的表):https://doi.org/10.1016/j.biortech.2005.02.030
+- Cheng BH, et al. 2012, J Agric Food Chem 60(31):7623–7628(沈香醇型的 S-(+)-沈香醇,只讀到摘要):https://doi.org/10.1021/jf302248w
+- Dosoky NS, Setzer WN 2018, Int J Mol Sci 19(7):1966:https://pmc.ncbi.nlm.nih.gov/articles/PMC6073409/
+- Luciardi MC, et al. 2021, Molecules 26(10):2863:https://pmc.ncbi.nlm.nih.gov/articles/PMC8151035/
+- Djenane D 2015, Foods 4(2):208–228:https://pmc.ncbi.nlm.nih.gov/articles/PMC5302327/
+- Sutthanont N, et al. 2010, J Vector Ecol 35(1):106–115(橘子果皮油,只讀到摘要):https://doi.org/10.1111/j.1948-7134.2010.00036.x
+- Carson CF, et al. 2006, Clin Microbiol Rev 19(1):50–62(ISO 4730:2004):https://pmc.ncbi.nlm.nih.gov/articles/PMC1360273/
+- Nascimento T, et al. 2023, Antioxidants 12(6):1264(ISO 4730:2017):https://pmc.ncbi.nlm.nih.gov/articles/PMC10295805/
+- Čmiková N, et al. 2023, Plants 12(5):1076:https://pmc.ncbi.nlm.nih.gov/articles/PMC10004840/
+- Bakó C, et al. 2023, BMC Complement Med Ther 23(1):168:https://pmc.ncbi.nlm.nih.gov/articles/PMC10207748/
+- Santamarta S, et al. 2021, F1000Res 10:1027:https://pmc.ncbi.nlm.nih.gov/articles/PMC9936101/
+- Andriana Y, et al. 2019, Molecules 24(10):1876:https://pmc.ncbi.nlm.nih.gov/articles/PMC6571889/
+- Feitosa BS, et al. 2024, Molecules 29(5):947:https://pmc.ncbi.nlm.nih.gov/articles/PMC10934927/
+- Haro-González JN, et al. 2021, Molecules 26(21):6387:https://pmc.ncbi.nlm.nih.gov/articles/PMC8588428/
+- Fitsiou E, et al. 2016, Molecules 21(8):1069:https://pmc.ncbi.nlm.nih.gov/articles/PMC6274325/
+- Huang Y, et al. 2010, Molecules 15(11):7558–7569:https://pmc.ncbi.nlm.nih.gov/articles/PMC6259245/
 
 ### CRISPR 基因編輯(`crispr/`)
 

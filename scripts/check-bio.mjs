@@ -1,5 +1,6 @@
 // 生化原理(bio,2026-10-26)、生化進階(bio-adv,2026-10-27)與官能基編號(fg,2026-10-30)三區的檢查:清單裡這些分類的每一頁都接上共用播放器、
 // 元素齊全、分頁列和自己那一區一致、章節代號不重複、module 語法正確、有維護說明;頁面文字不放特定老師的名字、不用破折號。
+// 互動探索頁(EXPLORERS,例如精油生合成)沒有共用播放器與章節,那兩項不查。
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -66,13 +67,18 @@ const hasName = (text) => {
   return false;
 };
 const DASH = /\u{2014}/u; // 破折號(UI 文案不用)
+// 互動探索頁(2026-12-03 起的精油生合成):不是分章節的講解,沒有共用播放器與章節代號;其餘(分頁列、module 語法、姓名、破折號、維護說明)照樣檢查
+const EXPLORERS = new Set(['oil-biosynthesis']);
 for (const { name: label, items: group } of groups) for (const item of group) {
   const dir = item.href.replace('./', '');
   const file = dir + 'index.html';
   const html = read(file);
   assert.ok(html.includes('<link rel="stylesheet" href="../assets/bio-lesson.css">'), `${dir}: 沒有載入 bio-lesson.css`);
-  assert.match(html, /import \{ createLesson \} from '\.\.\/assets\/bio-lesson\.js';/, `${dir}: 沒有載入 createLesson`);
-  for (const n of NEED) assert.ok(html.includes(n), `${dir}: 播放器缺少 ${n}`);
+  const explorer = EXPLORERS.has(item.id);
+  if (!explorer) {
+    assert.match(html, /import \{ createLesson \} from '\.\.\/assets\/bio-lesson\.js';/, `${dir}: 沒有載入 createLesson`);
+    for (const n of NEED) assert.ok(html.includes(n), `${dir}: 播放器缺少 ${n}`);
+  }
   assert.ok(!html.includes('createRotateHint'), `${dir}: 轉向提示由播放器顯示,頁面不要自己呼叫 createRotateHint`);
   assert.ok(!hasName(html), `${dir}: 頁面出現了提供研究主題的老師姓名`);
   assert.ok(!DASH.test(html), `${dir}: 頁面不應出現破折號`);
@@ -85,13 +91,15 @@ for (const { name: label, items: group } of groups) for (const item of group) {
   nodeCheck(mod[1], dir + 'module');
   // 章節一律寫成 { key: '…', name: '…', …};只看這個寫法,資料物件裡的 key 欄位不算
   // 2026-11-06 起章名寫成 name: zhEn('中文', 'English')
-  const keys = [...mod[1].matchAll(/key: '([a-z0-9-]+)', name: (?:zhEn\()?'/g)].map((m) => m[1]);
-  assert.ok(keys.length >= 4, `${dir}: 章節太少`);
-  assert.equal(new Set(keys).size, keys.length, `${dir}: 章節代號重複`);
+  if (!explorer) {
+    const keys = [...mod[1].matchAll(/key: '([a-z0-9-]+)', name: (?:zhEn\()?'/g)].map((m) => m[1]);
+    assert.ok(keys.length >= 4, `${dir}: 章節太少`);
+    assert.equal(new Set(keys).size, keys.length, `${dir}: 章節代號重複`);
+  }
   assert.ok(fs.existsSync(path.join(root, dir, 'MAINTENANCE.md')), `${dir}: 缺少 MAINTENANCE.md`);
   const md = read(dir + 'MAINTENANCE.md');
   assert.ok(!hasName(md), `${dir}MAINTENANCE.md 出現了提供研究主題的老師姓名`);
 }
 for (const f of ['index.html', 'content/instruments.json', 'INSTRUMENTS.md', 'README.md', 'AGENTS.md', 'docs/HANDOFF.md', 'docs/VALIDATION.md']) assert.ok(!hasName(read(f)), `${f} 出現了提供研究主題的老師姓名`);
 fs.rmSync(tmp, { recursive: true, force: true });
-console.log(`PASS: ${groups.map((g) => `${g.name} ${g.items.length} 份`).join('、')}:共用播放器、元素、分頁列、章節代號、module 語法、維護說明;頁面與文件沒有老師姓名與破折號。`);
+console.log(`PASS: ${groups.map((g) => `${g.name} ${g.items.length} 份`).join('、')}:共用播放器、元素、分頁列、章節代號、module 語法、維護說明(互動探索頁 ${[...EXPLORERS].join('、')} 不查播放器與章節);頁面與文件沒有老師姓名與破折號。`);
